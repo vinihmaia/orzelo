@@ -1,0 +1,56 @@
+<UserControl x:Class="Orzelo.Telas.PainelBackup"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:telas="clr-namespace:Orzelo.Telas" Width="560">
+    <StackPanel>
+        <Border Style="{StaticResource Cartao}" Margin="0,0,0,14">
+            <StackPanel>
+                <TextBlock Text="Confirme que é você" Style="{StaticResource Secao}"/>
+                <TextBlock Text="O backup leva os dados de todas as contas deste computador." Style="{StaticResource Subtitulo}" Margin="0,2,0,0"/>
+                <TextBlock Text="A senha com que você entra no Orzelo" Style="{StaticResource Rotulo}"/>
+                <telas:CampoSenha x:Name="SenhaConta"/>
+            </StackPanel>
+        </Border>
+
+        <Border Style="{StaticResource Cartao}" Margin="0,0,0,14">
+            <StackPanel>
+                <TextBlock Text="Fazer backup" Style="{StaticResource Secao}"/>
+                <TextBlock Text="Clientes, orçamentos, fotos e logo em um arquivo só, protegido por senha. Guarde fora do computador: pendrive ou nuvem."
+                           Style="{StaticResource Subtitulo}" Margin="0,2,0,0"/>
+                <TextBlock Text="Crie uma senha para o backup" Style="{StaticResource Rotulo}"/>
+                <telas:CampoSenha x:Name="SenhaBackup"/>
+                <TextBlock Text="Repita a senha do backup" Style="{StaticResource Rotulo}"/>
+                <telas:CampoSenha x:Name="SenhaBackup2"/>
+                <TextBlock Text="Se você esquecer essa senha, ninguém consegue abrir o arquivo. Nem eu, nem o programa."
+                           Style="{StaticResource Subtitulo}" FontSize="13" Foreground="{DynamicResource Erro}" Margin="0,8,0,12"/>
+                <Button Content="Fazer backup" Click="Fazer_Click" Style="{StaticResource BotaoPrincipal}" HorizontalAlignment="Left"/>
+            </StackPanel>
+        </Border>
+
+        <Border Style="{StaticResource Cartao}" Margin="0,0,0,14">
+            <StackPanel>
+                <TextBlock Text="Restaurar backup" Style="{StaticResource Secao}"/>
+                <TextBlock Text="Troca os dados de TODAS as contas deste computador pelos do arquivo. Os dados atuais são guardados antes."
+                           Style="{StaticResource Subtitulo}" Margin="0,2,0,0"/>
+                <TextBlock Text="Senha do backup" Style="{StaticResource Rotulo}"/>
+                <telas:CampoSenha x:Name="SenhaRestaurar"/>
+                <Button Content="Escolher arquivo e restaurar" Click="Restaurar_Click" Style="{StaticResource BotaoContorno}"
+                        HorizontalAlignment="Left" Margin="0,14,0,0"/>
+            </StackPanel>
+        </Border>
+
+        <Border Style="{StaticResource Cartao}">
+            <StackPanel>
+                <TextBlock Text="Cópias automáticas" Style="{StaticResource Secao}"/>
+                <TextBlock Text="Uma por dia de uso, guardando as 10 últimas. Servem para desfazer um engano, mas ficam neste computador e só abrem nele."
+                           Style="{StaticResource Subtitulo}" Margin="0,2,0,12"/>
+                <WrapPanel>
+                    <Button Content="Voltar para uma cópia" Click="Copia_Click" Style="{StaticResource BotaoContorno}" Margin="0,0,10,0"/>
+                    <Button Content="Abrir pasta" Click="Pasta_Click" Style="{StaticResource BotaoLink}"/>
+                </WrapPanel>
+            </StackPanel>
+        </Border>
+
+        <TextBlock x:Name="Mensagem" Style="{StaticResource Aviso}" FontSize="14"/>
+    </StackPanel>
+</UserControl>

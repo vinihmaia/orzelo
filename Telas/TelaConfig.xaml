@@ -1,0 +1,290 @@
+<UserControl x:Class="Orzelo.Telas.TelaConfig"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:telas="clr-namespace:Orzelo.Telas">
+    <UserControl.Resources>
+        <ResourceDictionary>
+            <ResourceDictionary.MergedDictionaries>
+                <ResourceDictionary Source="/Telas/Estilos.xaml"/>
+            </ResourceDictionary.MergedDictionaries>
+
+            <!-- Item da lista de seções: ícone no Tag, nome no Content -->
+            <Style x:Key="ItemSecao" TargetType="RadioButton">
+                <Setter Property="GroupName" Value="Secao"/>
+                <Setter Property="Height" Value="42"/>
+                <Setter Property="Margin" Value="0,0,0,4"/>
+                <Setter Property="FontSize" Value="14"/>
+                <Setter Property="Foreground" Value="{DynamicResource Texto}"/>
+                <Setter Property="Cursor" Value="Hand"/>
+                <Setter Property="Template">
+                    <Setter.Value>
+                        <ControlTemplate TargetType="RadioButton">
+                            <Border x:Name="Linha" CornerRadius="10" Background="Transparent">
+                                <StackPanel Orientation="Horizontal">
+                                    <TextBlock Text="{Binding Tag, RelativeSource={RelativeSource TemplatedParent}}"
+                                               FontFamily="Segoe Fluent Icons, Segoe MDL2 Assets" FontSize="16"
+                                               Width="40" TextAlignment="Center" VerticalAlignment="Center"/>
+                                    <ContentPresenter VerticalAlignment="Center"/>
+                                </StackPanel>
+                            </Border>
+                            <ControlTemplate.Triggers>
+                                <Trigger Property="IsMouseOver" Value="True">
+                                    <Setter TargetName="Linha" Property="Background" Value="{DynamicResource FundoCartao}"/>
+                                </Trigger>
+                                <Trigger Property="IsChecked" Value="True">
+                                    <Setter TargetName="Linha" Property="Background" Value="{DynamicResource AzulFraco}"/>
+                                    <Setter Property="Foreground" Value="{DynamicResource Destaque}"/>
+                                </Trigger>
+                            </ControlTemplate.Triggers>
+                        </ControlTemplate>
+                    </Setter.Value>
+                </Setter>
+            </Style>
+
+            <!-- Botão vermelho, só para ações sem volta -->
+            <Style x:Key="BotaoPerigo" TargetType="Button">
+                <Setter Property="Height" Value="44"/>
+                <Setter Property="FontSize" Value="14"/>
+                <Setter Property="FontWeight" Value="SemiBold"/>
+                <Setter Property="Foreground" Value="White"/>
+                <Setter Property="Cursor" Value="Hand"/>
+                <Setter Property="Template">
+                    <Setter.Value>
+                        <ControlTemplate TargetType="Button">
+                            <Border x:Name="Base" CornerRadius="10" Background="#A32D2D" Padding="18,0,18,0">
+                                <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                            </Border>
+                            <ControlTemplate.Triggers>
+                                <Trigger Property="IsMouseOver" Value="True">
+                                    <Setter TargetName="Base" Property="Background" Value="#791F1F"/>
+                                </Trigger>
+                            </ControlTemplate.Triggers>
+                        </ControlTemplate>
+                    </Setter.Value>
+                </Setter>
+            </Style>
+        </ResourceDictionary>
+    </UserControl.Resources>
+
+    <Grid Margin="32,26,32,26">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="190"/>
+            <ColumnDefinition Width="20"/>
+            <ColumnDefinition Width="*"/>
+        </Grid.ColumnDefinitions>
+
+        <TextBlock Grid.ColumnSpan="3" Text="Configurações" Style="{StaticResource Titulo}" Margin="0,0,0,18"/>
+
+        <StackPanel x:Name="Secoes" Grid.Row="1">
+            <RadioButton Content="Aparência" Tag="&#xE790;" Style="{StaticResource ItemSecao}" Checked="Secao_Checked"/>
+            <RadioButton Content="Segurança" Tag="&#xE72E;" Style="{StaticResource ItemSecao}" Checked="Secao_Checked"/>
+            <RadioButton Content="Conta" Tag="&#xE77B;" Style="{StaticResource ItemSecao}" Checked="Secao_Checked"/>
+            <RadioButton Content="Orçamentos" Tag="&#xE8A5;" Style="{StaticResource ItemSecao}" Checked="Secao_Checked"/>
+            <RadioButton Content="Idioma e moeda" Tag="&#xE774;" Style="{StaticResource ItemSecao}" Checked="Secao_Checked"/>
+            <RadioButton Content="Suporte" Tag="&#xE897;" Style="{StaticResource ItemSecao}" Checked="Secao_Checked"/>
+        </StackPanel>
+
+        <ScrollViewer Grid.Row="1" Grid.Column="2" VerticalScrollBarVisibility="Auto">
+            <Grid MaxWidth="640" HorizontalAlignment="Left">
+
+                <!-- Aparência -->
+                <StackPanel x:Name="PainelAparencia" Width="560" Visibility="Collapsed">
+                    <Border Style="{StaticResource Cartao}">
+                        <StackPanel>
+                            <TextBlock Text="Tema" Style="{StaticResource Secao}"/>
+                            <TextBlock Text="A escolha fica guardada na sua conta." Style="{StaticResource Subtitulo}" Margin="0,2,0,12"/>
+                            <WrapPanel>
+                                <RadioButton x:Name="TemaClaro" GroupName="Tema" Content="Claro" Style="{StaticResource Chip}" Click="Tema_Click"/>
+                                <RadioButton x:Name="TemaEscuro" GroupName="Tema" Content="Escuro" Style="{StaticResource Chip}" Click="Tema_Click"/>
+                            </WrapPanel>
+                        </StackPanel>
+                    </Border>
+                </StackPanel>
+
+                <!-- Segurança -->
+                <StackPanel x:Name="PainelSeguranca" Width="560" Visibility="Collapsed">
+                    <Border Style="{StaticResource Cartao}" Margin="0,0,0,14">
+                        <StackPanel>
+                            <TextBlock Text="Bloquear sozinho" Style="{StaticResource Secao}"/>
+                            <TextBlock Text="Pede a senha de novo se ninguém mexer no programa. O que você estava fazendo continua lá."
+                                       Style="{StaticResource Subtitulo}" Margin="0,2,0,12"/>
+                            <WrapPanel x:Name="Tempos">
+                                <RadioButton GroupName="Tempo" Content="5 minutos" Tag="5" Style="{StaticResource Chip}" Click="Tempo_Click"/>
+                                <RadioButton GroupName="Tempo" Content="15 minutos" Tag="15" Style="{StaticResource Chip}" Click="Tempo_Click"/>
+                                <RadioButton GroupName="Tempo" Content="30 minutos" Tag="30" Style="{StaticResource Chip}" Click="Tempo_Click"/>
+                                <RadioButton GroupName="Tempo" Content="Nunca" Tag="0" Style="{StaticResource Chip}" Click="Tempo_Click"/>
+                            </WrapPanel>
+                            <TextBlock Text="Esconder valores" Style="{StaticResource Secao}" Margin="0,18,0,0"/>
+                            <TextBlock Text="Troca os valores do Painel por pontinhos, para quem usa o computador perto de clientes."
+                                       Style="{StaticResource Subtitulo}" Margin="0,2,0,10"/>
+                            <Button x:Name="BtnEsconder" Click="Esconder_Click" Style="{StaticResource BotaoContorno}" HorizontalAlignment="Left"/>
+                        </StackPanel>
+                    </Border>
+                    <Border Style="{StaticResource Cartao}">
+                        <StackPanel>
+                            <TextBlock Text="Últimos acessos" Style="{StaticResource Secao}"/>
+                            <TextBlock Text="Depois de 5 senhas erradas, o login espera 1 minuto, e o tempo vai dobrando. Viu algo estranho? Troque a senha."
+                                       Style="{StaticResource Subtitulo}" Margin="0,2,0,8"/>
+                            <ItemsControl x:Name="Acessos">
+                                <ItemsControl.ItemTemplate>
+                                    <DataTemplate>
+                                        <DockPanel Margin="0,6,0,6">
+                                            <TextBlock DockPanel.Dock="Right" Text="{Binding QuandoTexto}" FontSize="13" Foreground="{DynamicResource TextoSuave}"/>
+                                            <TextBlock Text="{Binding Texto}" FontSize="14">
+                                                <TextBlock.Style>
+                                                    <Style TargetType="TextBlock">
+                                                        <Setter Property="Foreground" Value="{DynamicResource Sucesso}"/>
+                                                        <Style.Triggers>
+                                                            <DataTrigger Binding="{Binding Ok}" Value="False">
+                                                                <Setter Property="Foreground" Value="{DynamicResource Erro}"/>
+                                                            </DataTrigger>
+                                                        </Style.Triggers>
+                                                    </Style>
+                                                </TextBlock.Style>
+                                            </TextBlock>
+                                        </DockPanel>
+                                    </DataTemplate>
+                                </ItemsControl.ItemTemplate>
+                            </ItemsControl>
+                        </StackPanel>
+                    </Border>
+                </StackPanel>
+
+                <!-- Conta -->
+                <StackPanel x:Name="PainelConta" Width="560" Visibility="Collapsed">
+                    <Border x:Name="CartaoCodigo" Style="{StaticResource Cartao}" Margin="0,0,0,14" Visibility="Collapsed">
+                        <StackPanel>
+                            <TextBlock Text="Seu novo código de recuperação" Style="{StaticResource Secao}"/>
+                            <TextBlock Text="Guarde agora em um lugar seguro. Ele não será mostrado de novo, e o antigo já não vale."
+                                       Style="{StaticResource Subtitulo}" Margin="0,2,0,10"/>
+                            <TextBox x:Name="CodigoNovo" Style="{StaticResource Campo}" IsReadOnly="True" Height="50" FontSize="18" FontFamily="Consolas"/>
+                        </StackPanel>
+                    </Border>
+                    <Border Style="{StaticResource Cartao}" Margin="0,0,0,14">
+                        <StackPanel>
+                            <TextBlock Text="Trocar senha" Style="{StaticResource Secao}"/>
+                            <TextBlock x:Name="QuemEntrou" Style="{StaticResource Subtitulo}" Margin="0,2,0,0"/>
+                            <TextBlock Text="Senha atual" Style="{StaticResource Rotulo}"/>
+                            <telas:CampoSenha x:Name="SenhaAtual"/>
+                            <TextBlock Text="Nova senha" Style="{StaticResource Rotulo}"/>
+                            <telas:CampoSenha x:Name="SenhaNova"/>
+                            <TextBlock x:Name="Forca" Style="{StaticResource Subtitulo}" FontSize="13" Margin="0,6,0,0"/>
+                            <TextBlock Text="Repita a nova senha" Style="{StaticResource Rotulo}"/>
+                            <telas:CampoSenha x:Name="SenhaNova2"/>
+                            <Button Content="Trocar senha" Click="TrocarSenha_Click" Style="{StaticResource BotaoPrincipal}"
+                                    HorizontalAlignment="Left" Margin="0,16,0,0"/>
+                        </StackPanel>
+                    </Border>
+                    <Border Style="{StaticResource Cartao}" Margin="0,0,0,14">
+                        <StackPanel>
+                            <TextBlock Text="Código de recuperação" Style="{StaticResource Secao}"/>
+                            <TextBlock Text="Perdeu o código ou mostrou para alguém? Gere um novo." Style="{StaticResource Subtitulo}" Margin="0,2,0,0"/>
+                            <TextBlock Text="Sua senha" Style="{StaticResource Rotulo}"/>
+                            <telas:CampoSenha x:Name="SenhaCodigo"/>
+                            <Button Content="Gerar novo código" Click="GerarCodigo_Click" Style="{StaticResource BotaoContorno}"
+                                    HorizontalAlignment="Left" Margin="0,14,0,0"/>
+                        </StackPanel>
+                    </Border>
+                    <Border Style="{StaticResource Cartao}" BorderBrush="{DynamicResource Erro}">
+                        <StackPanel>
+                            <TextBlock Text="Excluir conta" Style="{StaticResource Secao}" Foreground="{DynamicResource Erro}"/>
+                            <TextBlock Text="Apaga para sempre os clientes, serviços, orçamentos, fotos e o logo desta conta. As outras contas do computador não mudam."
+                                       Style="{StaticResource Subtitulo}" Margin="0,2,0,0"/>
+                            <TextBlock Text="Digite seu usuário para confirmar" Style="{StaticResource Rotulo}"/>
+                            <TextBox x:Name="TxtConfirma" Style="{StaticResource Campo}" MaxLength="40"/>
+                            <TextBlock Text="Sua senha" Style="{StaticResource Rotulo}"/>
+                            <telas:CampoSenha x:Name="SenhaExcluir"/>
+                            <Button Content="Excluir minha conta" Click="Excluir_Click" Style="{StaticResource BotaoPerigo}"
+                                    HorizontalAlignment="Left" Margin="0,16,0,0"/>
+                        </StackPanel>
+                    </Border>
+                </StackPanel>
+
+                <!-- Orçamentos -->
+                <StackPanel x:Name="PainelOrcamentos" Width="560" Visibility="Collapsed">
+                    <Border Style="{StaticResource Cartao}">
+                        <StackPanel>
+                            <TextBlock Text="Condições padrão" Style="{StaticResource Secao}"/>
+                            <TextBlock Text="Já vêm preenchidas em todo orçamento novo. Dá para mudar em cada um." Style="{StaticResource Subtitulo}" Margin="0,2,0,0"/>
+                            <TextBlock Text="Validade (dias)" Style="{StaticResource Rotulo}"/>
+                            <TextBox x:Name="TxtValidade" Style="{StaticResource Campo}" MaxLength="3"/>
+                            <TextBlock Text="Pagamento" Style="{StaticResource Rotulo}"/>
+                            <TextBox x:Name="TxtPagamento" Style="{StaticResource Campo}" MaxLength="120"/>
+                            <Button Content="Salvar" Click="SalvarCondicoes_Click" Style="{StaticResource BotaoPrincipal}"
+                                    HorizontalAlignment="Left" Margin="0,16,0,0"/>
+                        </StackPanel>
+                    </Border>
+                </StackPanel>
+
+                <!-- Idioma e moeda -->
+                <StackPanel x:Name="PainelIdioma" Width="560" Visibility="Collapsed">
+                    <Border Style="{StaticResource Cartao}">
+                        <StackPanel>
+                            <TextBlock Text="No PDF do cliente" Style="{StaticResource Secao}"/>
+                            <TextBlock Text="Para atender quem é de fora do Brasil. As telas do programa continuam em português e em reais."
+                                       Style="{StaticResource Subtitulo}" Margin="0,2,0,0"/>
+                            <TextBlock Text="Idioma" Style="{StaticResource Rotulo}"/>
+                            <WrapPanel x:Name="Idiomas">
+                                <RadioButton GroupName="Idioma" Content="Português" Tag="pt-BR" Style="{StaticResource Chip}" Click="Idioma_Click"/>
+                                <RadioButton GroupName="Idioma" Content="Inglês" Tag="en-US" Style="{StaticResource Chip}" Click="Idioma_Click"/>
+                                <RadioButton GroupName="Idioma" Content="Espanhol" Tag="es-ES" Style="{StaticResource Chip}" Click="Idioma_Click"/>
+                            </WrapPanel>
+                            <TextBlock Text="Moeda" Style="{StaticResource Rotulo}"/>
+                            <WrapPanel x:Name="Moedas">
+                                <RadioButton GroupName="Moeda" Content="Real (R$)" Tag="BRL" Style="{StaticResource Chip}" Click="Moeda_Click"/>
+                                <RadioButton GroupName="Moeda" Content="Dólar (US$)" Tag="USD" Style="{StaticResource Chip}" Click="Moeda_Click"/>
+                                <RadioButton GroupName="Moeda" Content="Euro (€)" Tag="EUR" Style="{StaticResource Chip}" Click="Moeda_Click"/>
+                            </WrapPanel>
+                            <Border Background="White" BorderBrush="{DynamicResource Borda}" BorderThickness="1" CornerRadius="8" Padding="16" Margin="0,12,0,0">
+                                <StackPanel>
+                                    <DockPanel>
+                                        <TextBlock x:Name="ExemploValido" DockPanel.Dock="Right" FontSize="13" Foreground="#5E6875"/>
+                                        <TextBlock x:Name="ExemploTitulo" FontSize="14" FontWeight="SemiBold" Foreground="#1F2933"/>
+                                    </DockPanel>
+                                    <Border Height="2" Background="{StaticResource Azul}" Margin="0,10,0,10"/>
+                                    <DockPanel>
+                                        <TextBlock x:Name="ExemploValor" DockPanel.Dock="Right" FontSize="16" FontWeight="SemiBold" Foreground="#1F2933"/>
+                                        <TextBlock Text="Total" FontSize="16" FontWeight="SemiBold" Foreground="#1F2933"/>
+                                    </DockPanel>
+                                </StackPanel>
+                            </Border>
+                            <TextBlock Text="Trocar a moeda muda só o símbolo. Não converte os preços." Style="{StaticResource Subtitulo}" FontSize="13" Margin="0,10,0,0"/>
+                        </StackPanel>
+                    </Border>
+                </StackPanel>
+
+                <!-- Suporte -->
+                <StackPanel x:Name="PainelSuporte" Width="560" Visibility="Collapsed">
+                    <Border Style="{StaticResource Cartao}" Margin="0,0,0,14">
+                        <StackPanel>
+                            <TextBlock Text="Precisa de ajuda?" Style="{StaticResource Secao}"/>
+                            <TextBlock Text="Fale direto com quem fez o programa." Style="{StaticResource Subtitulo}" Margin="0,2,0,12"/>
+                            <TextBlock Text="Vinicius Maia" FontSize="16" FontWeight="SemiBold" Foreground="{DynamicResource Texto}"/>
+                            <TextBlock Text="(11) 94379-9108" Style="{StaticResource Subtitulo}" Margin="0,2,0,14"/>
+                            <Button Content="Chamar no WhatsApp" Tag="https://wa.me/5511943799108" Click="Link_Click"
+                                    Style="{StaticResource BotaoPrincipal}" HorizontalAlignment="Left"/>
+                        </StackPanel>
+                    </Border>
+                    <Border Style="{StaticResource Cartao}">
+                        <StackPanel>
+                            <TextBlock Text="Desenvolvido por Vitrapi" Style="{StaticResource Secao}"/>
+                            <StackPanel Orientation="Horizontal" Margin="-6,8,0,8">
+                                <Button Content="www.vitrapi.com" Tag="https://www.vitrapi.com/" Click="Link_Click" Style="{StaticResource BotaoLink}"/>
+                                <Button Content="LinkedIn de Vinicius Maia" Tag="https://www.linkedin.com/in/vini-maia/" Click="Link_Click"
+                                        Style="{StaticResource BotaoLink}" Margin="10,0,0,0"/>
+                            </StackPanel>
+                            <TextBlock x:Name="Versao" Style="{StaticResource Subtitulo}" FontSize="13" Margin="0"/>
+                        </StackPanel>
+                    </Border>
+                </StackPanel>
+            </Grid>
+        </ScrollViewer>
+
+        <TextBlock x:Name="Mensagem" Grid.Row="2" Grid.Column="2" Style="{StaticResource Aviso}" Margin="0,10,0,0"/>
+    </Grid>
+</UserControl>

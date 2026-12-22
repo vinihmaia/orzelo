@@ -1,0 +1,108 @@
+<UserControl x:Class="Orzelo.Telas.TelaPainel"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <ScrollViewer VerticalScrollBarVisibility="Auto">
+        <StackPanel Margin="32,26,32,26">
+
+            <DockPanel Margin="0,0,0,20">
+                <Button DockPanel.Dock="Right" Content="+ Novo orçamento" Click="Novo_Click"
+                        Style="{StaticResource BotaoPrincipal}" VerticalAlignment="Center"/>
+                <StackPanel>
+                    <TextBlock x:Name="Saudacao" Style="{StaticResource Titulo}"/>
+                    <TextBlock x:Name="Comercio" Style="{StaticResource Subtitulo}" Margin="0,2,0,0"/>
+                </StackPanel>
+            </DockPanel>
+
+            <!-- Os números -->
+            <Grid Margin="0,0,0,18">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="14"/>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="14"/>
+                    <ColumnDefinition Width="*"/>
+                </Grid.ColumnDefinitions>
+                <Border Style="{StaticResource Cartao}">
+                    <StackPanel>
+                        <TextBlock Text="Em aberto" Style="{StaticResource Subtitulo}" Margin="0"/>
+                        <TextBlock x:Name="AbertoValor" Style="{StaticResource Titulo}" Margin="0,4,0,2"/>
+                        <TextBlock x:Name="AbertoTexto" Style="{StaticResource Subtitulo}" FontSize="12" Margin="0"/>
+                    </StackPanel>
+                </Border>
+                <Border Grid.Column="2" Style="{StaticResource Cartao}">
+                    <StackPanel>
+                        <TextBlock Text="Aprovado no mês" Style="{StaticResource Subtitulo}" Margin="0"/>
+                        <TextBlock x:Name="AprovadoValor" Style="{StaticResource Titulo}" Margin="0,4,0,2"/>
+                        <TextBlock x:Name="AprovadoTexto" Style="{StaticResource Subtitulo}" FontSize="12" Margin="0"/>
+                    </StackPanel>
+                </Border>
+                <Border Grid.Column="4" Style="{StaticResource Cartao}">
+                    <StackPanel>
+                        <TextBlock Text="Taxa de aprovação" Style="{StaticResource Subtitulo}" Margin="0"/>
+                        <TextBlock x:Name="TaxaValor" Style="{StaticResource Titulo}" Margin="0,4,0,2"/>
+                        <TextBlock x:Name="TaxaTexto" Style="{StaticResource Subtitulo}" FontSize="12" Margin="0"/>
+                    </StackPanel>
+                </Border>
+            </Grid>
+
+            <!-- Últimos orçamentos -->
+            <Border x:Name="CartaoUltimos" Style="{StaticResource Cartao}" Margin="0,0,0,18">
+                <StackPanel>
+                    <TextBlock Text="Últimos orçamentos" Style="{StaticResource Secao}" Margin="0,0,0,12"/>
+                    <ItemsControl x:Name="Ultimos">
+                        <ItemsControl.ItemTemplate>
+                            <DataTemplate>
+                                <Border BorderBrush="{DynamicResource Borda}" BorderThickness="0,1,0,0" Padding="0,10,0,10">
+                                    <DockPanel>
+                                        <Button DockPanel.Dock="Right" Content="Abrir" Tag="{Binding}" Click="Orcamento_Click"
+                                                Style="{StaticResource BotaoLink}" VerticalAlignment="Center"/>
+                                        <TextBlock DockPanel.Dock="Right" Text="{Binding Situacao}" FontSize="13" Width="80" TextAlignment="Center"
+                                                   Foreground="{DynamicResource TextoSuave}" VerticalAlignment="Center"/>
+                                        <TextBlock DockPanel.Dock="Right" Text="{Binding TotalTexto}" FontSize="14"
+                                                   Foreground="{DynamicResource Texto}" VerticalAlignment="Center"/>
+                                        <StackPanel>
+                                            <TextBlock Text="{Binding ClienteNome}" FontSize="14" FontWeight="SemiBold"
+                                                       Foreground="{DynamicResource Texto}" TextTrimming="CharacterEllipsis"/>
+                                            <TextBlock Text="{Binding Detalhe}" FontSize="12" Foreground="{DynamicResource TextoSuave}"/>
+                                        </StackPanel>
+                                    </DockPanel>
+                                </Border>
+                            </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+                </StackPanel>
+            </Border>
+
+            <!-- Primeiros passos: some quando tudo estiver feito -->
+            <Border x:Name="CartaoPassos" Style="{StaticResource Cartao}">
+                <StackPanel>
+                    <TextBlock Text="Primeiros passos" Style="{StaticResource Secao}" Margin="0,0,0,12"/>
+                    <ItemsControl x:Name="Passos">
+                        <ItemsControl.ItemTemplate>
+                            <DataTemplate>
+                                <Border BorderBrush="{DynamicResource Borda}" BorderThickness="0,1,0,0" Padding="0,12,0,12">
+                                    <DockPanel>
+                                        <Border DockPanel.Dock="Left" Width="34" Height="34" CornerRadius="17"
+                                                Background="{DynamicResource AzulFraco}">
+                                            <TextBlock Text="{Binding Marca}" FontSize="14" FontWeight="SemiBold"
+                                                       Foreground="{DynamicResource Destaque}"
+                                                       HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                        </Border>
+                                        <Button DockPanel.Dock="Right" Content="Abrir" Tag="{Binding Tela}" Click="Passo_Click"
+                                                Style="{StaticResource BotaoLink}" VerticalAlignment="Center"/>
+                                        <StackPanel Margin="14,0,0,0" VerticalAlignment="Center">
+                                            <TextBlock Text="{Binding Titulo}" FontSize="14" FontWeight="SemiBold"
+                                                       Foreground="{DynamicResource Texto}"/>
+                                            <TextBlock Text="{Binding Detalhe}" FontSize="13" TextWrapping="Wrap"
+                                                       Foreground="{DynamicResource TextoSuave}"/>
+                                        </StackPanel>
+                                    </DockPanel>
+                                </Border>
+                            </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+                </StackPanel>
+            </Border>
+        </StackPanel>
+    </ScrollViewer>
+</UserControl>

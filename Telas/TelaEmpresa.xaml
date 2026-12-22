@@ -1,0 +1,82 @@
+<UserControl x:Class="Orzelo.Telas.TelaEmpresa"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:telas="clr-namespace:Orzelo.Telas">
+    <ScrollViewer VerticalScrollBarVisibility="Auto">
+        <StackPanel Margin="32,26,32,26" MaxWidth="780" HorizontalAlignment="Left">
+            <TextBlock Text="Minha empresa" Style="{StaticResource Titulo}"/>
+            <TextBlock Text="Estes dados aparecem no PDF que o cliente recebe." Style="{StaticResource Subtitulo}" Margin="0,2,0,16"/>
+
+            <Border Style="{StaticResource Cartao}">
+                <StackPanel>
+                    <!-- Logo -->
+                    <StackPanel Orientation="Horizontal">
+                        <Border Width="84" Height="84" CornerRadius="12" Background="{DynamicResource AzulFraco}">
+                            <Grid>
+                                <TextBlock x:Name="SemLogo" Text="Sem logo" FontSize="13" Foreground="{DynamicResource TextoSuave}"
+                                           HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                <Image x:Name="ImagemLogo" Margin="8" Stretch="Uniform"/>
+                            </Grid>
+                        </Border>
+                        <StackPanel VerticalAlignment="Center" Margin="16,0,0,0">
+                            <Button Content="Escolher logo" Click="EscolherLogo_Click" Style="{StaticResource BotaoContorno}"
+                                    HorizontalAlignment="Left"/>
+                            <Button x:Name="BtnRemover" Content="Remover" Click="RemoverLogo_Click" Style="{StaticResource BotaoLink}"
+                                    HorizontalAlignment="Left"/>
+                        </StackPanel>
+                    </StackPanel>
+
+                    <!-- Dados -->
+                    <Grid Margin="0,8,0,0">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="340"/>
+                            <ColumnDefinition Width="18"/>
+                            <ColumnDefinition Width="340"/>
+                        </Grid.ColumnDefinitions>
+                        <StackPanel>
+                            <TextBlock Text="Nome do comércio" Style="{StaticResource Rotulo}"/>
+                            <TextBox x:Name="TxtNome" Style="{StaticResource Campo}" MaxLength="80"/>
+                            <TextBlock Text="WhatsApp com DDD" Style="{StaticResource Rotulo}"/>
+                            <TextBox x:Name="TxtWhats" Style="{StaticResource Campo}" MaxLength="20" LostFocus="TxtWhats_LostFocus"/>
+                            <TextBlock Text="Cidade (opcional)" Style="{StaticResource Rotulo}"/>
+                            <TextBox x:Name="TxtCidade" Style="{StaticResource Campo}" MaxLength="60"/>
+                        </StackPanel>
+                        <StackPanel Grid.Column="2">
+                            <TextBlock Text="Ramo (digite a primeira letra)" Style="{StaticResource Rotulo}"/>
+                            <telas:CampoRamo x:Name="CampoDoRamo"/>
+                            <TextBlock Text="E-mail" Style="{StaticResource Rotulo}"/>
+                            <TextBox x:Name="TxtEmail" Style="{StaticResource Campo}" MaxLength="100"/>
+                            <TextBlock Text="CNPJ ou CPF (opcional)" Style="{StaticResource Rotulo}"/>
+                            <TextBox x:Name="TxtDocumento" Style="{StaticResource Campo}" MaxLength="20" LostFocus="TxtDocumento_LostFocus"/>
+                        </StackPanel>
+                    </Grid>
+
+                    <!-- Condições padrão -->
+                    <TextBlock Text="Condições padrão" Style="{StaticResource Secao}" Margin="0,24,0,0"/>
+                    <TextBlock Text="Já vêm preenchidas em todo orçamento novo. Dá para mudar em cada um." Style="{StaticResource Subtitulo}" Margin="0,2,0,0"/>
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="140"/>
+                            <ColumnDefinition Width="18"/>
+                            <ColumnDefinition Width="540"/>
+                        </Grid.ColumnDefinitions>
+                        <StackPanel>
+                            <TextBlock Text="Validade (dias)" Style="{StaticResource Rotulo}"/>
+                            <TextBox x:Name="TxtValidade" Style="{StaticResource Campo}" MaxLength="3"/>
+                        </StackPanel>
+                        <StackPanel Grid.Column="2">
+                            <TextBlock Text="Pagamento" Style="{StaticResource Rotulo}"/>
+                            <TextBox x:Name="TxtPagamento" Style="{StaticResource Campo}" MaxLength="120"/>
+                        </StackPanel>
+                    </Grid>
+
+                    <TextBlock x:Name="Mensagem" Style="{StaticResource Aviso}"/>
+                    <Button Content="Salvar" Click="Salvar_Click" Style="{StaticResource BotaoPrincipal}" HorizontalAlignment="Left"/>
+                </StackPanel>
+            </Border>
+
+            <!-- Cor da marca e Pix -->
+            <telas:PainelPix Margin="0,14,0,0"/>
+        </StackPanel>
+    </ScrollViewer>
+</UserControl>

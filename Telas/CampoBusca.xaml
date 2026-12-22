@@ -1,0 +1,27 @@
+<UserControl x:Class="Orzelo.Telas.CampoBusca"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <Grid>
+        <TextBox x:Name="Texto" Style="{StaticResource Campo}" MaxLength="100"
+                 TextChanged="Texto_TextChanged" PreviewKeyDown="Texto_PreviewKeyDown"
+                 LostKeyboardFocus="Texto_LostKeyboardFocus"/>
+        <Popup x:Name="Janelinha" PlacementTarget="{Binding ElementName=Texto}" Placement="Bottom" VerticalOffset="4"
+               StaysOpen="False" AllowsTransparency="True" Width="{Binding ActualWidth, ElementName=Texto}">
+            <Border Background="{DynamicResource FundoCartao}" BorderBrush="{DynamicResource Borda}"
+                    BorderThickness="1" CornerRadius="10" Padding="4">
+                <ListBox x:Name="Lista" MaxHeight="230" BorderThickness="0" Background="Transparent"
+                         ScrollViewer.HorizontalScrollBarVisibility="Disabled"
+                         PreviewMouseLeftButtonUp="Lista_Clique" PreviewKeyDown="Lista_PreviewKeyDown">
+                    <ListBox.ItemTemplate>
+                        <DataTemplate>
+                            <StackPanel Margin="4,3,4,3">
+                                <TextBlock Text="{Binding Nome}" FontSize="14" Foreground="{DynamicResource Texto}"/>
+                                <TextBlock Text="{Binding Detalhe}" FontSize="12" Foreground="{DynamicResource TextoSuave}"/>
+                            </StackPanel>
+                        </DataTemplate>
+                    </ListBox.ItemTemplate>
+                </ListBox>
+            </Border>
+        </Popup>
+    </Grid>
+</UserControl>

@@ -1,0 +1,125 @@
+<UserControl x:Class="Orzelo.Telas.TelaRecebimentos"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <UserControl.Resources>
+        <ResourceDictionary>
+            <ResourceDictionary.MergedDictionaries>
+                <ResourceDictionary Source="/Telas/Estilos.xaml"/>
+            </ResourceDictionary.MergedDictionaries>
+        </ResourceDictionary>
+    </UserControl.Resources>
+
+    <Grid Margin="32,26,32,26">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <StackPanel Margin="0,0,0,16">
+            <TextBlock Text="Recebimentos" Style="{StaticResource Titulo}"/>
+            <TextBlock Text="Orçamentos aprovados: quem já pagou e quanto falta." Style="{StaticResource Subtitulo}" Margin="0,2,0,0"/>
+        </StackPanel>
+
+        <!-- Totais -->
+        <Grid Grid.Row="1" Margin="0,0,0,16">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="14"/>
+                <ColumnDefinition Width="*"/>
+            </Grid.ColumnDefinitions>
+            <Border Style="{StaticResource Cartao}">
+                <StackPanel>
+                    <TextBlock Text="A receber" Style="{StaticResource Subtitulo}" Margin="0"/>
+                    <TextBlock x:Name="TotalFalta" Style="{StaticResource Titulo}" Margin="0,4,0,0"/>
+                </StackPanel>
+            </Border>
+            <Border Grid.Column="2" Style="{StaticResource Cartao}">
+                <StackPanel>
+                    <TextBlock Text="Recebido neste mês" Style="{StaticResource Subtitulo}" Margin="0"/>
+                    <TextBlock x:Name="TotalMes" Style="{StaticResource Titulo}" Margin="0,4,0,0"/>
+                </StackPanel>
+            </Border>
+        </Grid>
+
+        <Grid Grid.Row="2">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="16"/>
+                <ColumnDefinition Width="360"/>
+            </Grid.ColumnDefinitions>
+
+            <!-- Lista -->
+            <Border Style="{StaticResource Cartao}">
+                <DockPanel>
+                    <WrapPanel DockPanel.Dock="Top" Margin="0,0,0,6">
+                        <RadioButton x:Name="SoFalta" GroupName="Filtro" Content="Falta receber" IsChecked="True" Style="{StaticResource Chip}" Click="Filtro_Click"/>
+                        <RadioButton GroupName="Filtro" Content="Todos" Style="{StaticResource Chip}" Click="Filtro_Click"/>
+                    </WrapPanel>
+                    <TextBlock x:Name="Vazio" DockPanel.Dock="Top" Style="{StaticResource Subtitulo}"/>
+                    <ListBox x:Name="Lista" Style="{StaticResource ListaLimpa}" SelectionChanged="Lista_SelectionChanged">
+                        <ListBox.ItemTemplate>
+                            <DataTemplate>
+                                <StackPanel>
+                                    <DockPanel>
+                                        <TextBlock DockPanel.Dock="Right" Text="{Binding FaltaTexto}" FontSize="14" Foreground="{DynamicResource Texto}"/>
+                                        <TextBlock Text="{Binding ClienteNome}" FontSize="14" FontWeight="SemiBold"
+                                                   Foreground="{DynamicResource Texto}" TextTrimming="CharacterEllipsis"/>
+                                    </DockPanel>
+                                    <ProgressBar Value="{Binding Porcento, Mode=OneWay}" Maximum="100" Height="6" Margin="0,7,0,5" BorderThickness="0"
+                                                 Background="{DynamicResource Borda}" Foreground="{DynamicResource Sucesso}"/>
+                                    <TextBlock Text="{Binding Resumo}" FontSize="12" Foreground="{DynamicResource TextoSuave}"/>
+                                </StackPanel>
+                            </DataTemplate>
+                        </ListBox.ItemTemplate>
+                    </ListBox>
+                </DockPanel>
+            </Border>
+
+            <!-- Detalhe do orçamento escolhido -->
+            <Border Grid.Column="2" Style="{StaticResource Cartao}" VerticalAlignment="Top">
+                <Grid>
+                    <TextBlock x:Name="Dica" Text="Clique em um orçamento para registrar um pagamento." Style="{StaticResource Subtitulo}" Margin="0"/>
+                    <ScrollViewer x:Name="Detalhe" VerticalScrollBarVisibility="Auto" Visibility="Collapsed">
+                        <StackPanel>
+                            <TextBlock x:Name="Nome" Style="{StaticResource Secao}" TextWrapping="Wrap"/>
+                            <TextBlock x:Name="Situacao" Style="{StaticResource Subtitulo}" Margin="0,2,0,0"/>
+
+                            <ItemsControl x:Name="Pagamentos" Margin="0,8,0,0">
+                                <ItemsControl.ItemTemplate>
+                                    <DataTemplate>
+                                        <DockPanel Margin="0,3,0,3">
+                                            <Button DockPanel.Dock="Right" Content="×" FontSize="16" Tag="{Binding Recebimento}" Click="Remover_Click"
+                                                    ToolTip="Apagar este pagamento" Style="{StaticResource BotaoLink}"/>
+                                            <TextBlock DockPanel.Dock="Right" Text="{Binding ValorTexto}" FontSize="14"
+                                                       Foreground="{DynamicResource Texto}" VerticalAlignment="Center"/>
+                                            <TextBlock Text="{Binding Detalhe}" FontSize="13" Foreground="{DynamicResource TextoSuave}" VerticalAlignment="Center"/>
+                                        </DockPanel>
+                                    </DataTemplate>
+                                </ItemsControl.ItemTemplate>
+                            </ItemsControl>
+
+                            <StackPanel x:Name="Formulario">
+                                <TextBlock Text="Valor recebido" Style="{StaticResource Rotulo}"/>
+                                <TextBox x:Name="TxtValor" Style="{StaticResource Campo}" MaxLength="15"/>
+                                <TextBlock Text="Data" Style="{StaticResource Rotulo}"/>
+                                <DatePicker x:Name="Quando" Language="pt-BR" FontSize="14" Height="36" VerticalContentAlignment="Center"/>
+                                <TextBlock Text="Como pagou" Style="{StaticResource Rotulo}"/>
+                                <WrapPanel x:Name="Formas">
+                                    <RadioButton GroupName="Forma" Content="Pix" IsChecked="True" Style="{StaticResource Chip}"/>
+                                    <RadioButton GroupName="Forma" Content="Dinheiro" Style="{StaticResource Chip}"/>
+                                    <RadioButton GroupName="Forma" Content="Cartão" Style="{StaticResource Chip}"/>
+                                    <RadioButton GroupName="Forma" Content="Transferência" Style="{StaticResource Chip}"/>
+                                </WrapPanel>
+                                <Button Content="Recebi" Click="Recebi_Click" Style="{StaticResource BotaoPrincipal}" HorizontalAlignment="Left" Margin="0,10,0,0"/>
+                            </StackPanel>
+                            <Button x:Name="BtnRecibo" Content="Recibo do último pagamento" Click="Recibo_Click"
+                                    Style="{StaticResource BotaoContorno}" HorizontalAlignment="Left" Margin="0,12,0,0"/>
+                            <TextBlock x:Name="Mensagem" Style="{StaticResource Aviso}" Margin="0,8,0,0"/>
+                        </StackPanel>
+                    </ScrollViewer>
+                </Grid>
+            </Border>
+        </Grid>
+    </Grid>
+</UserControl>

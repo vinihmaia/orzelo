@@ -1,0 +1,12 @@
+<UserControl x:Class="Orzelo.Telas.CampoSenha"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <Grid>
+        <PasswordBox x:Name="Escondida" Style="{StaticResource Campo}" Padding="10,0,44,0"/>
+        <TextBox x:Name="Visivel" Style="{StaticResource Campo}" Padding="10,0,44,0" Visibility="Collapsed"/>
+        <Button x:Name="Olho" Style="{StaticResource BotaoLink}" Click="Olho_Click"
+                Width="40" HorizontalAlignment="Right" FontSize="16"
+                FontFamily="Segoe Fluent Icons, Segoe MDL2 Assets" Content="&#xE890;"
+                ToolTip="Mostrar ou esconder a senha" AutomationProperties.Name="Mostrar ou esconder a senha"/>
+    </Grid>
+</UserControl>

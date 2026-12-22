@@ -1,0 +1,95 @@
+<UserControl x:Class="Orzelo.Telas.PainelPix"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:telas="clr-namespace:Orzelo.Telas">
+    <UserControl.Resources>
+        <ResourceDictionary>
+            <ResourceDictionary.MergedDictionaries>
+                <ResourceDictionary Source="/Telas/Estilos.xaml"/>
+            </ResourceDictionary.MergedDictionaries>
+
+            <!-- Bolinha de cor -->
+            <Style x:Key="Bolinha" TargetType="RadioButton">
+                <Setter Property="Width" Value="38"/>
+                <Setter Property="Height" Value="38"/>
+                <Setter Property="Margin" Value="0,0,8,0"/>
+                <Setter Property="Cursor" Value="Hand"/>
+                <Setter Property="Template">
+                    <Setter.Value>
+                        <ControlTemplate TargetType="RadioButton">
+                            <Border x:Name="Aro" CornerRadius="19" BorderThickness="2.5" BorderBrush="Transparent" Padding="3">
+                                <Border CornerRadius="15" Background="{TemplateBinding Background}"/>
+                            </Border>
+                            <ControlTemplate.Triggers>
+                                <Trigger Property="IsChecked" Value="True">
+                                    <Setter TargetName="Aro" Property="BorderBrush" Value="{DynamicResource Texto}"/>
+                                </Trigger>
+                            </ControlTemplate.Triggers>
+                        </ControlTemplate>
+                    </Setter.Value>
+                </Setter>
+            </Style>
+        </ResourceDictionary>
+    </UserControl.Resources>
+
+    <StackPanel>
+        <Border Style="{StaticResource Cartao}" Margin="0,0,0,14">
+            <StackPanel>
+                <TextBlock Text="Cor da marca" Style="{StaticResource Secao}"/>
+                <TextBlock Text="Usada no topo e no total do PDF." Style="{StaticResource Subtitulo}" Margin="0,2,0,10"/>
+                <WrapPanel x:Name="Cores"/>
+                <TextBlock Text="Ou digite o código da sua cor (exemplo: #0F6E56)" Style="{StaticResource Rotulo}"/>
+                <StackPanel Orientation="Horizontal">
+                    <TextBox x:Name="TxtCor" Style="{StaticResource Campo}" Width="140" MaxLength="7"/>
+                    <Button Content="Usar esta cor" Click="UsarCor_Click" Style="{StaticResource BotaoContorno}" Height="42" Margin="10,0,0,0"/>
+                </StackPanel>
+                <TextBlock x:Name="MensagemCor" Style="{StaticResource Aviso}" Margin="0,6,0,0"/>
+            </StackPanel>
+        </Border>
+
+        <Border Style="{StaticResource Cartao}">
+            <StackPanel>
+                <TextBlock Text="Pix no orçamento" Style="{StaticResource Secao}"/>
+                <TextBlock x:Name="Situacao" Style="{StaticResource Subtitulo}" Margin="0,2,0,0"/>
+                <TextBlock Text="Tipo de chave" Style="{StaticResource Rotulo}"/>
+                <WrapPanel x:Name="Tipos">
+                    <RadioButton GroupName="PixTipo" Content="E-mail" Style="{StaticResource Chip}"/>
+                    <RadioButton GroupName="PixTipo" Content="Celular" Style="{StaticResource Chip}"/>
+                    <RadioButton GroupName="PixTipo" Content="CPF ou CNPJ" Style="{StaticResource Chip}"/>
+                    <RadioButton GroupName="PixTipo" Content="Aleatória" Style="{StaticResource Chip}"/>
+                </WrapPanel>
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="340"/>
+                        <ColumnDefinition Width="18"/>
+                        <ColumnDefinition Width="340"/>
+                    </Grid.ColumnDefinitions>
+                    <StackPanel>
+                        <TextBlock Text="Chave Pix" Style="{StaticResource Rotulo}"/>
+                        <TextBox x:Name="TxtChave" Style="{StaticResource Campo}" MaxLength="77"/>
+                        <TextBlock Text="Cidade de quem recebe" Style="{StaticResource Rotulo}"/>
+                        <TextBox x:Name="TxtCidade" Style="{StaticResource Campo}" MaxLength="40"/>
+                    </StackPanel>
+                    <StackPanel Grid.Column="2">
+                        <TextBlock Text="Nome de quem recebe, como está no banco" Style="{StaticResource Rotulo}"/>
+                        <TextBox x:Name="TxtNome" Style="{StaticResource Campo}" MaxLength="60"/>
+                        <TextBlock Text="Sua senha de entrada (protege a troca da chave)" Style="{StaticResource Rotulo}"/>
+                        <telas:CampoSenha x:Name="Senha"/>
+                    </StackPanel>
+                </Grid>
+                <TextBlock x:Name="Mensagem" Style="{StaticResource Aviso}"/>
+                <WrapPanel>
+                    <Button Content="Salvar Pix" Click="Salvar_Click" Style="{StaticResource BotaoPrincipal}" Margin="0,0,10,0"/>
+                    <Button x:Name="BtnTestar" Content="Testar com R$ 0,01" Click="Testar_Click" Style="{StaticResource BotaoContorno}" Height="44" Margin="0,0,10,0"/>
+                    <Button x:Name="BtnRemover" Content="Remover Pix" Click="Remover_Click" Style="{StaticResource BotaoLink}"/>
+                </WrapPanel>
+
+                <StackPanel x:Name="Teste" Orientation="Horizontal" Visibility="Collapsed" Margin="0,16,0,0">
+                    <Border Background="White" Padding="6"><Image x:Name="QrTeste" Width="170" Height="170"/></Border>
+                    <TextBlock Width="340" Margin="16,0,0,0" VerticalAlignment="Center" Style="{StaticResource Subtitulo}"
+                               Text="Abra o app do seu banco e leia este QR Code. Antes de pagar, confira se o nome que aparece é o seu. Se não for, não pague e revise a chave."/>
+                </StackPanel>
+            </StackPanel>
+        </Border>
+    </StackPanel>
+</UserControl>

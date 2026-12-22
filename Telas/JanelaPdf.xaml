@@ -1,0 +1,80 @@
+<Window x:Class="Orzelo.Telas.JanelaPdf"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="PDF" Width="980" Height="760" MinWidth="780" MinHeight="520"
+        Background="{DynamicResource Fundo}" Foreground="{DynamicResource Texto}"
+        WindowStartupLocation="CenterOwner" ShowInTaskbar="False">
+    <Window.Resources>
+        <ResourceDictionary>
+            <ResourceDictionary.MergedDictionaries>
+                <ResourceDictionary Source="/Telas/Estilos.xaml"/>
+            </ResourceDictionary.MergedDictionaries>
+        </ResourceDictionary>
+    </Window.Resources>
+
+    <DockPanel>
+        <!-- Opções -->
+        <Border DockPanel.Dock="Left" Width="290" Background="{DynamicResource FundoCartao}" BorderBrush="{DynamicResource Borda}"
+                BorderThickness="0,0,1,0" Padding="22">
+            <DockPanel>
+                <StackPanel DockPanel.Dock="Bottom">
+                    <TextBlock x:Name="Mensagem" Style="{StaticResource Aviso}"/>
+                    <Button Content="Salvar como PDF" Click="Salvar_Click" Style="{StaticResource BotaoPrincipal}"/>
+                    <Button Content="Imprimir" Click="Imprimir_Click" Style="{StaticResource BotaoContorno}" Height="44" Margin="0,10,0,0"/>
+                    <Button x:Name="BtnCopiarPix" Content="Copiar Pix copia e cola" Click="CopiarPix_Click"
+                            Style="{StaticResource BotaoLink}" Margin="0,8,0,0"/>
+                </StackPanel>
+
+                <ScrollViewer VerticalScrollBarVisibility="Auto">
+                    <StackPanel>
+                        <TextBlock Text="Documento" Style="{StaticResource Rotulo}" Margin="0,0,0,8"/>
+                        <WrapPanel>
+                            <RadioButton x:Name="TipoOrcamento" GroupName="Tipo" Content="Orçamento" IsChecked="True" Style="{StaticResource Chip}" Click="Opcao_Click"/>
+                            <RadioButton x:Name="TipoRecibo" GroupName="Tipo" Content="Recibo" Style="{StaticResource Chip}" Click="Opcao_Click"/>
+                        </WrapPanel>
+                        <TextBlock x:Name="AvisoRecibo" Text="O recibo fica disponível quando o orçamento for aprovado."
+                                   Style="{StaticResource Subtitulo}" FontSize="12" Margin="0"/>
+
+                        <StackPanel x:Name="OpcoesRecibo" Visibility="Collapsed">
+                            <TextBlock Text="Valor recebido (R$)" x:Name="RotuloRecebido" Style="{StaticResource Rotulo}"/>
+                            <TextBox x:Name="TxtRecebido" Style="{StaticResource Campo}" MaxLength="15" TextChanged="Recebido_TextChanged"/>
+                            <TextBlock Text="O recibo não substitui a nota fiscal quando ela for obrigatória."
+                                       Style="{StaticResource Subtitulo}" FontSize="12" Margin="0,8,0,0"/>
+                        </StackPanel>
+
+                        <StackPanel x:Name="OpcoesPix">
+                            <TextBlock Text="Pix no PDF" Style="{StaticResource Rotulo}" Margin="0,18,0,8"/>
+                            <WrapPanel x:Name="Porcentos">
+                                <RadioButton x:Name="PixTotal" GroupName="Pix" Content="Valor total" Tag="100" Style="{StaticResource Chip}" Click="Opcao_Click"/>
+                                <RadioButton GroupName="Pix" Content="Entrada de 50%" Tag="50" Style="{StaticResource Chip}" Click="Opcao_Click"/>
+                                <RadioButton x:Name="SemPix" GroupName="Pix" Content="Sem Pix" Tag="0" Style="{StaticResource Chip}" Click="Opcao_Click"/>
+                            </WrapPanel>
+                            <TextBlock x:Name="AvisoPix" Style="{StaticResource Subtitulo}" FontSize="12" Margin="0"/>
+                        </StackPanel>
+
+                        <StackPanel x:Name="OpcoesFotos">
+                            <TextBlock Text="Fotos" Style="{StaticResource Rotulo}" Margin="0,18,0,8"/>
+                            <WrapPanel>
+                                <RadioButton x:Name="ComFotos" GroupName="Fotos" Content="Com fotos" IsChecked="True" Style="{StaticResource Chip}" Click="Opcao_Click"/>
+                                <RadioButton GroupName="Fotos" Content="Sem fotos" Style="{StaticResource Chip}" Click="Opcao_Click"/>
+                            </WrapPanel>
+                        </StackPanel>
+                    </StackPanel>
+                </ScrollViewer>
+            </DockPanel>
+        </Border>
+
+        <!-- Prévia das páginas -->
+        <ScrollViewer VerticalScrollBarVisibility="Auto">
+            <ItemsControl x:Name="Paginas" Margin="24">
+                <ItemsControl.ItemTemplate>
+                    <DataTemplate>
+                        <Border BorderBrush="{DynamicResource Borda}" BorderThickness="1" Margin="0,0,0,18" MaxWidth="620">
+                            <Image Source="{Binding}" Stretch="Uniform"/>
+                        </Border>
+                    </DataTemplate>
+                </ItemsControl.ItemTemplate>
+            </ItemsControl>
+        </ScrollViewer>
+    </DockPanel>
+</Window>

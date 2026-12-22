@@ -1,0 +1,28 @@
+<UserControl x:Class="Orzelo.Telas.CampoRamo"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <Grid>
+        <TextBox x:Name="Texto" Style="{StaticResource Campo}" MaxLength="60"
+                 TextChanged="Texto_TextChanged" PreviewKeyDown="Texto_PreviewKeyDown"
+                 LostKeyboardFocus="Texto_LostKeyboardFocus"/>
+
+        <!-- A lista que abre embaixo do campo -->
+        <Popup x:Name="Janelinha" PlacementTarget="{Binding ElementName=Texto}" Placement="Bottom" VerticalOffset="4"
+               StaysOpen="False" AllowsTransparency="True" Width="{Binding ActualWidth, ElementName=Texto}">
+            <Border Background="{DynamicResource FundoCartao}" BorderBrush="{DynamicResource Borda}"
+                    BorderThickness="1" CornerRadius="10" Padding="4">
+                <ListBox x:Name="Lista" MaxHeight="190" BorderThickness="0" FontSize="14"
+                         Background="Transparent" Foreground="{DynamicResource Texto}"
+                         ScrollViewer.HorizontalScrollBarVisibility="Disabled"
+                         PreviewMouseLeftButtonUp="Lista_Clique" PreviewKeyDown="Lista_PreviewKeyDown">
+                    <ListBox.ItemContainerStyle>
+                        <Style TargetType="ListBoxItem">
+                            <Setter Property="Padding" Value="8,6,8,6"/>
+                            <Setter Property="Foreground" Value="{DynamicResource Texto}"/>
+                        </Style>
+                    </ListBox.ItemContainerStyle>
+                </ListBox>
+            </Border>
+        </Popup>
+    </Grid>
+</UserControl>
